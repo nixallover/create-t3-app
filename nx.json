@@ -36,5 +36,7 @@
     "typecheck": {
       "cache": true
     }
-  }
+  },
+  "nxCloudId": "6b10afce35f04fe7c5053a58",
+  "nxCloudUrl": "https://staging.nx.app"
 }
