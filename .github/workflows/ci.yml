@@ -21,8 +21,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
+      - uses: nrwl/nx-set-shas@v4
 
-      - run: pnpm turbo run lint
+      - run: pnpm nx affected -t lint
       - run: pnpm manypkg check
 
   check-changeset:
@@ -70,8 +71,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
+      - uses: nrwl/nx-set-shas@v4
 
-      - run: pnpm typecheck
+      - run: pnpm nx affected -t typecheck
 
   build-www:
     runs-on: ubuntu-latest
@@ -81,8 +83,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup
+      - uses: nrwl/nx-set-shas@v4
 
       - run: pnpm run --filter=www check
-      - run: pnpm turbo --filter=www build
+      - run: pnpm nx affected -t build --exclude='*,!@ct3a/www'
         # env:
         #   PUBLIC_GITHUB_TOKEN: ${{ secrets.PUBLIC_GITHUB_TOKEN }}

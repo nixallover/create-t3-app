@@ -58,3 +58,8 @@ Thumbs.db
 
 # TYPESCRIPT
 *.tsbuildinfo
+
+# NX
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
