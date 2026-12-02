@@ -58,12 +58,10 @@
     "eslint-plugin-isaacscript": "^4.0.0",
     "eslint-plugin-react": "^7.37.4",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "nx": "24.1.0",
     "prettier": "^3.5.3",
     "turbo": "1.13.3-canary.3",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.27.0"
-  },
-  "devDependencies": {
-    "nx": "24.1.0"
   }
 }

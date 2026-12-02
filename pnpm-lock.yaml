@@ -47,6 +47,9 @@ importers:
       eslint-plugin-react-hooks:
         specifier: ^5.2.0
         version: 5.2.0(eslint@9.23.0(jiti@2.4.2))
+      nx:
+        specifier: 24.1.0
+        version: 24.1.0(typescript@5.8.2)
       prettier:
         specifier: ^3.5.3
         version: 3.5.3
@@ -59,10 +62,6 @@ importers:
       typescript-eslint:
         specifier: ^8.27.0
         version: 8.27.0(eslint@9.23.0(jiti@2.4.2))(typescript@5.8.2)
-    devDependencies:
-      nx:
-        specifier: 24.1.0
-        version: 24.1.0(typescript@5.8.2)
 
   cli:
     dependencies:
