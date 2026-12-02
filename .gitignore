@@ -49,7 +49,6 @@ temp/
 .DS_Store
 Thumbs.db
 
-.turbo
 .vercel
 
 # Emacs backup files
