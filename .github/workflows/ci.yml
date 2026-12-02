@@ -3,10 +3,13 @@
 # after labeler, run other actions with strict permissions
 name: CI
 
-on:
-  pull_request:
-    branches: ["*"]
-  merge_group:
+# Nx Cloud CI now runs CI for this repository, so this workflow no longer runs on its own.
+# To run it again on every change, restore the triggers below and remove `on: workflow_dispatch`.
+# on:
+#   pull_request:
+#     branches: ["*"]
+#   merge_group:
+on: workflow_dispatch
 
 env:
 
