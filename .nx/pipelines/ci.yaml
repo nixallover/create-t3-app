@@ -12,11 +12,11 @@ triggers:
 workflows:
   main:
     runs-on: linux-large-js
-    # Tasks run on this one machine, which fits most workspaces.
-    # For a large workspace, uncomment workers to add 3 more machines like this one.
-    # They start with every run: large runs can finish sooner, and runs usually use more credits.
+    # Workers are machines like this one that run Nx tasks alongside it. They
+    # are here for the ~220 e2e-ci--* tasks (one per E2E app), which Nx Cloud
+    # spreads across them. They start with every run and use credits.
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
-    # workers: 3
+    workers: 8
     env:
       NODE_VERSION: "20"
     steps:
@@ -60,3 +60,10 @@ workflows:
       - name: "Run build for create-t3-app"
         script: |
           pnpm exec nx run-many -t build -p create-t3-app
+      # From .github/workflows/e2e.yml (all jobs). Each app combination, the
+      # eslint/biome checks and the Bun build is an e2e-ci--* task on the e2e
+      # project (e2e/matrix-plugin.mjs). The e2e project depends on
+      # create-t3-app, so this runs when cli/ changes, as e2e.yml's paths did.
+      - name: "Run affected E2E"
+        script: |
+          pnpm exec nx affected -t e2e-ci
