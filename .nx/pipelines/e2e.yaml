@@ -1,0 +1,344 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Ported from .github/workflows/e2e.yml.
+#
+# Nx Cloud CI has no job matrix, so the 216-combination build-t3-app matrix
+# (.github/scripts/generate-matrix.js) is split into 24 jobs; each runs
+# .nx/pipelines/scripts/e2e-shard.mjs for its slice. The two-entry eslint/biome
+# matrix (check-well-formatted) is written out as one job with a step per entry.
+on:
+  pull-requests:
+    event: PR
+    paths: ["cli/**"]
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  build-t3-app-1:
+    name: "Build T3 apps (shard 1/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 1 24
+
+  build-t3-app-2:
+    name: "Build T3 apps (shard 2/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 2 24
+
+  build-t3-app-3:
+    name: "Build T3 apps (shard 3/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 3 24
+
+  build-t3-app-4:
+    name: "Build T3 apps (shard 4/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 4 24
+
+  build-t3-app-5:
+    name: "Build T3 apps (shard 5/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 5 24
+
+  build-t3-app-6:
+    name: "Build T3 apps (shard 6/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 6 24
+
+  build-t3-app-7:
+    name: "Build T3 apps (shard 7/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 7 24
+
+  build-t3-app-8:
+    name: "Build T3 apps (shard 8/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 8 24
+
+  build-t3-app-9:
+    name: "Build T3 apps (shard 9/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 9 24
+
+  build-t3-app-10:
+    name: "Build T3 apps (shard 10/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 10 24
+
+  build-t3-app-11:
+    name: "Build T3 apps (shard 11/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 11 24
+
+  build-t3-app-12:
+    name: "Build T3 apps (shard 12/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 12 24
+
+  build-t3-app-13:
+    name: "Build T3 apps (shard 13/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 13 24
+
+  build-t3-app-14:
+    name: "Build T3 apps (shard 14/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 14 24
+
+  build-t3-app-15:
+    name: "Build T3 apps (shard 15/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 15 24
+
+  build-t3-app-16:
+    name: "Build T3 apps (shard 16/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 16 24
+
+  build-t3-app-17:
+    name: "Build T3 apps (shard 17/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 17 24
+
+  build-t3-app-18:
+    name: "Build T3 apps (shard 18/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 18 24
+
+  build-t3-app-19:
+    name: "Build T3 apps (shard 19/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 19 24
+
+  build-t3-app-20:
+    name: "Build T3 apps (shard 20/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 20 24
+
+  build-t3-app-21:
+    name: "Build T3 apps (shard 21/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 21 24
+
+  build-t3-app-22:
+    name: "Build T3 apps (shard 22/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 22 24
+
+  build-t3-app-23:
+    name: "Build T3 apps (shard 23/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 23 24
+
+  build-t3-app-24:
+    name: "Build T3 apps (shard 24/24)"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Scaffold and build T3 apps"
+        script: |
+          node .nx/pipelines/scripts/e2e-shard.mjs 24 24
+
+  check-well-formatted:
+    name: "Build and check formatting of T3 apps"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "ESLint + Prettier app: scaffold, build, lint, format check"
+        script: |
+          set -e
+          cd cli
+          pnpm start ../../ci-format-true-false --noGit --CI --trpc --tailwind --nextAuth --drizzle --appRouter --dbProvider=postgres --eslint=true --biome=false
+          cd ../../ci-format-true-false
+          pnpm build
+          pnpm lint
+          pnpm format:check
+        env:
+          AUTH_SECRET: foo
+          AUTH_DISCORD_ID: bar
+          AUTH_DISCORD_SECRET: baz
+          SKIP_ENV_VALIDATION: "true"
+      - name: "Biome app: scaffold, build, check"
+        script: |
+          set -e
+          cd cli
+          pnpm start ../../ci-format-false-true --noGit --CI --trpc --tailwind --nextAuth --drizzle --appRouter --dbProvider=postgres --eslint=false --biome=true
+          cd ../../ci-format-false-true
+          pnpm build
+          pnpm check
+        env:
+          AUTH_SECRET: foo
+          AUTH_DISCORD_ID: bar
+          AUTH_DISCORD_SECRET: baz
+          SKIP_ENV_VALIDATION: "true"
+
+  build-t3-app-with-bun:
+    name: "Build T3 app with Bun"
+    runs-on: linux-large-js
+    steps:
+      - name: "Build create-t3-app"
+        script: |
+          pnpm exec nx run create-t3-app:build
+      - name: "Install Bun"
+        script: |
+          set -e
+          curl -fsSL https://bun.sh/install | bash
+          echo "$HOME/.bun/bin" >> "$NX_CLOUD_PATH"
+      - name: "Scaffold app with Bun"
+        script: |
+          cd cli && bun run dist/index.js ../../ci-bun --default
+      - name: "Check for Bun lockfile"
+        script: |
+          if [ ! -f "../ci-bun/bun.lock" ]; then
+            echo "Bun lockfile not found"
+            exit 1
+          fi
+      - name: "Build app with Bun"
+        script: |
+          cd ../ci-bun && bun run build
+        env:
+          AUTH_SECRET: foo
+          AUTH_DISCORD_ID: bar
+          AUTH_DISCORD_SECRET: baz
+          DATABASE_URL: mysql://root:root@localhost:3306/test

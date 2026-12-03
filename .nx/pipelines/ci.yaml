@@ -2,9 +2,9 @@
 # Built from what your GitHub Actions CI runs (.github/workflows/ci.yml, .github/workflows/e2e.yml).
 # Review the steps before merging.
 triggers:
+  # ci.yml ran on pull requests into any branch.
   pull-requests:
     event: PR
-    branches: ["main"]
   pushes:
     event: PUSH
     branches: ["main"]
