@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=https://cloud.nx.app/nx-cloud/static/schemas/workflow.schema.json
+# Built from what your GitHub Actions CI runs (.github/workflows/ci.yml, .github/workflows/e2e.yml).
+# Review the steps before merging.
+triggers:
+  # ci.yml ran on pull requests into any branch.
+  pull-requests:
+    event: PR
+  pushes:
+    event: PUSH
+    branches: ["main"]
+
+workflows:
+  main:
+    runs-on: linux-large-js
+    # Workers are machines like this one that run Nx tasks alongside it. They
+    # are here for the ~220 e2e-ci--* tasks (one per E2E app), which Nx Cloud
+    # spreads across them. They start with every run and use credits.
+    # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
+    workers: 8
+    env:
+      NODE_VERSION: "20"
+    steps:
+      # From .github/workflows/ci.yml (job lint)
+      - name: "Run affected lint"
+        script: |
+          pnpm exec nx affected -t lint
+      # From .github/workflows/ci.yml (job lint)
+      - name: "Check workspace packages"
+        script: |
+          pnpm manypkg check
+      # From .github/workflows/ci.yml (job prettier)
+      - name: "Check formatting"
+        script: |
+          pnpm format:check
+      # From .github/workflows/ci.yml (job tsc)
+      - name: "Run affected typecheck"
+        script: |
+          pnpm exec nx affected -t typecheck
+      # From .github/workflows/ci.yml (job check-changeset)
+      - name: "Check changeset"
+        script: |
+          if [ "$(git rev-parse --is-shallow-repository)" = "true" ]; then
+            git fetch --no-tags --unshallow origin
+          fi
+          git fetch --no-tags origin main
+          if git diff --name-only origin/main...HEAD | grep -q '^cli/'; then
+            pnpm changeset status --since origin/main
+          else
+            echo "No changes detected in /cli"
+          fi
+      # From .github/workflows/ci.yml (job build-www)
+      - name: "Check www"
+        script: |
+          pnpm run --filter=www check
+      # From .github/workflows/ci.yml (job build-www)
+      - name: "Build www"
+        script: |
+          pnpm exec nx affected -t build --exclude='*,!@ct3a/www'
+      # From .github/workflows/e2e.yml (job build-t3-app)
+      - name: "Run build for create-t3-app"
+        script: |
+          pnpm exec nx run-many -t build -p create-t3-app
+      # From .github/workflows/e2e.yml (all jobs). Each app combination, the
+      # eslint/biome checks and the Bun build is an e2e-ci--* task on the e2e
+      # project (e2e/matrix-plugin.mjs). The e2e project depends on
+      # create-t3-app, so this runs when cli/ changes, as e2e.yml's paths did.
+      - name: "Run affected E2E"
+        script: |
+          pnpm exec nx affected -t e2e-ci

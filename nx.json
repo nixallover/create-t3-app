@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "plugins": ["./e2e/matrix-plugin.mjs"],
   "targetDefaults": {
     "build": {
       "dependsOn": ["^build"],
@@ -36,5 +37,7 @@
     "typecheck": {
       "cache": true
     }
-  }
+  },
+  "nxCloudId": "6b10afce35f04fe7c5053a58",
+  "nxCloudUrl": "https://staging.nx.app"
 }
