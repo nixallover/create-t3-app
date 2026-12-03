@@ -70,7 +70,16 @@ if (values.bun) {
     run("bash", ["-c", "curl -fsSL https://bun.sh/install | bash"]);
     bun = path.join(os.homedir(), ".bun", "bin", "bun");
   }
-  run(bun, ["run", "dist/index.js", appDir, "--default"], { cwd: cliDir });
+  // The CLI picks its package manager from npm_config_user_agent. This task
+  // inherits pnpm's (nx runs under `pnpm exec`), so set Bun's explicitly, as
+  // a fresh shell running `bun run` would.
+  const bunVersion = spawnSync(bun, ["--version"], {
+    encoding: "utf8",
+  }).stdout.trim();
+  run(bun, ["run", "dist/index.js", appDir, "--default"], {
+    cwd: cliDir,
+    env: { npm_config_user_agent: `bun/${bunVersion}` },
+  });
   if (!existsSync(path.join(appDir, "bun.lock"))) {
     console.error("Bun lockfile not found");
     process.exit(1);
