@@ -14,8 +14,6 @@ name: E2E Tests
 #   merge_group:
 on: workflow_dispatch
 
-env:
-
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}

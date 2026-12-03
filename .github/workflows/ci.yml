@@ -11,8 +11,6 @@ name: CI
 #   merge_group:
 on: workflow_dispatch
 
-env:
-
 jobs:
   lint:
     runs-on: ubuntu-latest

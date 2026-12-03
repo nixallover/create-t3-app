@@ -4,10 +4,10 @@
 triggers:
   pull-requests:
     event: PR
-    branches: ['main']
+    branches: ["main"]
   pushes:
     event: PUSH
-    branches: ['main']
+    branches: ["main"]
 
 workflows:
   main:
@@ -18,21 +18,21 @@ workflows:
     # https://nx.dev/docs/reference/nx-cloud/ci-config#jobsjobworkers
     # workers: 3
     env:
-      NODE_VERSION: '20'
+      NODE_VERSION: "20"
     steps:
       # From .github/workflows/ci.yml (job lint)
-      - name: 'Run affected lint'
+      - name: "Run affected lint"
         script: |
           pnpm exec nx affected -t lint
       # From .github/workflows/ci.yml (job prettier)
-      - name: 'Check formatting'
+      - name: "Check formatting"
         script: |
-          pnpm exec nx format:check
+          pnpm format:check
       # From .github/workflows/ci.yml (job tsc)
-      - name: 'Run affected typecheck'
+      - name: "Run affected typecheck"
         script: |
           pnpm exec nx affected -t typecheck
       # From .github/workflows/e2e.yml (job build-t3-app)
-      - name: 'Run build for create-t3-app'
+      - name: "Run build for create-t3-app"
         script: |
           pnpm exec nx run-many -t build -p create-t3-app
