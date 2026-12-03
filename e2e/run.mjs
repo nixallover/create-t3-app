@@ -65,20 +65,33 @@ function run(cmd, args, opts = {}) {
 }
 
 if (values.bun) {
-  let bun = "bun";
-  if (spawnSync("bun", ["--version"]).status !== 0) {
-    run("bash", ["-c", "curl -fsSL https://bun.sh/install | bash"]);
-    bun = path.join(os.homedir(), ".bun", "bin", "bun");
+  // Like setup-bun in e2e.yml: install Bun and put it first on PATH, since the
+  // CLI runs `bun install` itself. Install from npm: bun.sh/install needs
+  // unzip, which Nx Cloud machines don't have, and this task can run on any
+  // worker.
+  const prefix = path.join(os.tmpdir(), "create-t3-app-e2e-bun");
+  const binDir = path.join(prefix, "node_modules", ".bin");
+  if (!existsSync(path.join(binDir, "bun"))) {
+    run("npm", [
+      "install",
+      "--no-save",
+      "--ignore-scripts=false",
+      "--prefix",
+      prefix,
+      "bun@latest",
+    ]);
   }
-  // The CLI picks its package manager from npm_config_user_agent. This task
-  // inherits pnpm's (nx runs under `pnpm exec`), so set Bun's explicitly, as
-  // a fresh shell running `bun run` would.
+  const bun = path.join(binDir, "bun");
+  const PATH = `${binDir}${path.delimiter}${process.env.PATH}`;
   const bunVersion = spawnSync(bun, ["--version"], {
     encoding: "utf8",
   }).stdout.trim();
+  // The CLI picks its package manager from npm_config_user_agent. This task
+  // inherits pnpm's (nx runs under `pnpm exec`) and `bun run` keeps it, so set
+  // Bun's explicitly, as a fresh shell would.
   run(bun, ["run", "dist/index.js", appDir, "--default"], {
     cwd: cliDir,
-    env: { npm_config_user_agent: `bun/${bunVersion}` },
+    env: { PATH, npm_config_user_agent: `bun/${bunVersion}` },
   });
   if (!existsSync(path.join(appDir, "bun.lock"))) {
     console.error("Bun lockfile not found");
@@ -87,6 +100,7 @@ if (values.bun) {
   run(bun, ["run", "build"], {
     cwd: appDir,
     env: {
+      PATH,
       ...authEnv,
       // can't use the example env's URL: t3-env blocks it
       DATABASE_URL: "mysql://root:root@localhost:3306/test",
