@@ -8,7 +8,7 @@
 on:
   pull-requests:
     event: PR
-    paths: ["cli/**"]
+    # TEMP: paths: ["cli/**"] removed so E2E runs on this PR; restore after.
 
 env:
   NODE_VERSION: "20"
